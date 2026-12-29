@@ -5,6 +5,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using Jellyfin.Api.Helpers;
 using Jellyfin.Database.Implementations.Entities;
+using MediaBrowser.Common.Extensions;
 using MediaBrowser.Common.Net;
 using MediaBrowser.Controller;
 using MediaBrowser.Controller.Configuration;
@@ -14,6 +15,7 @@ using MediaBrowser.Controller.Entities.Movies;
 using MediaBrowser.Controller.Library;
 using MediaBrowser.Controller.MediaEncoding;
 using MediaBrowser.Model.Dto;
+using MediaBrowser.Model.Entities;
 using MediaBrowser.Model.MediaInfo;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Logging;
@@ -29,12 +31,16 @@ namespace Jellyfin.Api.Tests.Helpers
         private static MediaInfoHelper CreateHelper(
             IMediaSourceManager? mediaSourceManager = null,
             IServerApplicationHost? appHost = null,
-            string baseUrl = "")
+            string baseUrl = "",
+            DoxflixOptions? doxflix = null)
         {
             var serverConfigurationManager = new Mock<IServerConfigurationManager>();
             serverConfigurationManager
                 .Setup(x => x.GetConfiguration(It.IsAny<string>()))
                 .Returns(new NetworkConfiguration { BaseUrl = baseUrl });
+
+            serverConfigurationManager.Setup(x => x.GetConfiguration(DoxflixOptions.Key))
+                .Returns(doxflix ?? new DoxflixOptions());
 
             return new MediaInfoHelper(
                 Mock.Of<IUserManager>(),
@@ -46,6 +52,35 @@ namespace Jellyfin.Api.Tests.Helpers
                 Mock.Of<INetworkManager>(),
                 Mock.Of<IDeviceManager>(),
                 appHost ?? Mock.Of<IServerApplicationHost>());
+        }
+
+        [Fact]
+        public async Task GetPlaybackInfo_ExcludesBlockedTracksWithoutChangingSource()
+        {
+            var source = CreateSource(Guid.NewGuid(), 1000);
+            source.MediaStreams =
+            [
+                new MediaStream { Index = 1, Type = MediaStreamType.Subtitle, Language = "fra" },
+                new MediaStream { Index = 2, Type = MediaStreamType.Subtitle, Title = "English" }
+            ];
+            source.DefaultSubtitleStreamIndex = 1;
+            var manager = new Mock<IMediaSourceManager>();
+            manager.Setup(x => x.GetPlaybackMediaSources(It.IsAny<BaseItem>(), It.IsAny<User>(), true, true, It.IsAny<CancellationToken>()))
+                .ReturnsAsync(new[] { source });
+            var helper = CreateHelper(manager.Object, doxflix: new DoxflixOptions
+            {
+                EnableSubtitleLanguageFilter = true,
+                SubtitleExtractionLanguages = ["en"]
+            });
+
+            var movie = new Movie();
+            var request = Mock.Of<HttpRequest>();
+            var result = await helper.GetPlaybackInfo(movie, null, request);
+            var view = Assert.Single(result.MediaSources);
+            Assert.Equal(2, Assert.Single(view.MediaStreams).Index);
+            Assert.Null(view.DefaultSubtitleStreamIndex);
+            Assert.Equal(2, source.MediaStreams.Count);
+            await Assert.ThrowsAsync<ResourceNotFoundException>(() => helper.GetPlaybackInfo(movie, null, request, subtitleStreamIndex: 1));
         }
 
         private static MediaSourceInfo CreateSource(Guid itemId, int bitrate, bool supportsDirectPlay = true)

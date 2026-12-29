@@ -13,6 +13,7 @@ using Jellyfin.Extensions;
 using MediaBrowser.Common;
 using MediaBrowser.Controller.Channels;
 using MediaBrowser.Controller.Chapters;
+using MediaBrowser.Controller.Configuration;
 using MediaBrowser.Controller.Drawing;
 using MediaBrowser.Controller.Dto;
 using MediaBrowser.Controller.Entities;
@@ -125,6 +126,7 @@ namespace Emby.Server.Implementations.Dto
         private readonly Lazy<ILiveTvManager> _livetvManagerFactory;
 
         private readonly ITrickplayManager _trickplayManager;
+        private readonly IServerConfigurationManager _configurationManager;
         private readonly IChapterManager _chapterManager;
 
         public DtoService(
@@ -138,7 +140,8 @@ namespace Emby.Server.Implementations.Dto
             IMediaSourceManager mediaSourceManager,
             Lazy<ILiveTvManager> livetvManagerFactory,
             ITrickplayManager trickplayManager,
-            IChapterManager chapterManager)
+            IChapterManager chapterManager,
+            IServerConfigurationManager configurationManager)
         {
             _logger = logger;
             _libraryManager = libraryManager;
@@ -150,6 +153,7 @@ namespace Emby.Server.Implementations.Dto
             _mediaSourceManager = mediaSourceManager;
             _livetvManagerFactory = livetvManagerFactory;
             _trickplayManager = trickplayManager;
+            _configurationManager = configurationManager;
             _chapterManager = chapterManager;
         }
 
@@ -407,7 +411,10 @@ namespace Emby.Server.Implementations.Dto
             if (item is IHasMediaSources
                 && options.ContainsField(ItemFields.MediaSources))
             {
-                dto.MediaSources = _mediaSourceManager.GetStaticMediaSources(item, true, user).ToArray();
+                var doxflix = _configurationManager.GetDoxflix();
+                dto.MediaSources = _mediaSourceManager.GetStaticMediaSources(item, true, user)
+                    .Select(doxflix.ForPlayback)
+                    .ToArray();
 
                 NormalizeMediaSourceContainers(dto);
             }
@@ -1487,7 +1494,8 @@ namespace Emby.Server.Implementations.Dto
                     }
                     else
                     {
-                        mediaStreams = _mediaSourceManager.GetStaticMediaSources(item, true)[0].MediaStreams.ToArray();
+                        var source = _mediaSourceManager.GetStaticMediaSources(item, true)[0];
+                        mediaStreams = _configurationManager.GetDoxflix().VisibleStreams(source.MediaStreams).ToArray();
                     }
 
                     dto.MediaStreams = mediaStreams;

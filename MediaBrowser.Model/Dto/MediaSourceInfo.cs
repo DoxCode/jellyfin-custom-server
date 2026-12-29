@@ -145,6 +145,22 @@ namespace MediaBrowser.Model.Dto
             }
         }
 
+        /// <summary>Creates a shallow copy for display, keeping the original stream indices.</summary>
+        /// <param name="streams">Streams available to the client.</param>
+        /// <returns>A copy with the supplied streams and a valid default subtitle index.</returns>
+        public MediaSourceInfo WithMediaStreams(IReadOnlyList<MediaStream> streams)
+        {
+            var copy = (MediaSourceInfo)MemberwiseClone();
+            copy.MediaStreams = streams;
+            if (DefaultSubtitleStreamIndex is >= 0
+                && copy.GetMediaStream(MediaStreamType.Subtitle, DefaultSubtitleStreamIndex.Value) is null)
+            {
+                copy.DefaultSubtitleStreamIndex = null;
+            }
+
+            return copy;
+        }
+
         public void InferTotalBitrate(bool force = false)
         {
             if (MediaStreams is null)

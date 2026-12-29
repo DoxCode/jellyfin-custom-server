@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
-using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 using System.IO;
 using System.Linq;
@@ -204,9 +203,11 @@ public class SubtitleController : BaseJellyfinApiController
     /// <param name="addVttTimeMap">Optional. Whether to add a VTT time map.</param>
     /// <param name="startPositionTicks">The start position of the subtitle in ticks.</param>
     /// <response code="200">File returned.</response>
+    /// <response code="404">The subtitle track is unavailable or excluded by the server's language filter.</response>
     /// <returns>A <see cref="FileContentResult"/> with the subtitle file.</returns>
     [HttpGet("Videos/{routeItemId}/{routeMediaSourceId}/Subtitles/{routeIndex}/Stream.{routeFormat}")]
     [ProducesResponseType(StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
     [ProducesFile("text/*")]
     public async Task<ActionResult> GetSubtitle(
         [FromRoute, Required] Guid routeItemId,
@@ -290,9 +291,11 @@ public class SubtitleController : BaseJellyfinApiController
     /// <param name="copyTimestamps">Optional. Whether to copy the timestamps.</param>
     /// <param name="addVttTimeMap">Optional. Whether to add a VTT time map.</param>
     /// <response code="200">File returned.</response>
+    /// <response code="404">The subtitle track is unavailable or excluded by the server's language filter.</response>
     /// <returns>A <see cref="FileContentResult"/> with the subtitle file.</returns>
     [HttpGet("Videos/{routeItemId}/{routeMediaSourceId}/Subtitles/{routeIndex}/{routeStartPositionTicks}/Stream.{routeFormat}")]
     [ProducesResponseType(StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
     [ProducesFile("text/*")]
     public Task<ActionResult> GetSubtitleWithTicks(
         [FromRoute, Required] Guid routeItemId,
@@ -339,7 +342,6 @@ public class SubtitleController : BaseJellyfinApiController
     [ProducesResponseType(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     [ProducesPlaylistFile]
-    [SuppressMessage("Microsoft.Performance", "CA1801:ReviewUnusedParameters", MessageId = "index", Justification = "Imported from ServiceStack")]
     public async Task<ActionResult> GetSubtitlePlaylist(
         [FromRoute, Required] Guid itemId,
         [FromRoute, Required] int index,
@@ -353,6 +355,12 @@ public class SubtitleController : BaseJellyfinApiController
         }
 
         var mediaSource = await _mediaSourceManager.GetMediaSource(item, mediaSourceId, null, false, CancellationToken.None).ConfigureAwait(false);
+
+        var subtitle = mediaSource.GetMediaStream(MediaStreamType.Subtitle, index);
+        if (subtitle is null || !_serverConfigurationManager.GetDoxflix().AllowsSubtitle(subtitle))
+        {
+            return NotFound();
+        }
 
         var runtime = mediaSource.RunTimeTicks ?? -1;
 

@@ -34,6 +34,29 @@ namespace Jellyfin.Server.Implementations.Tests.Localization
         }
 
         [Fact]
+        public async Task SubtitleFilter_RecognizesEveryDashboardLanguageAndIsoAlias()
+        {
+            var localizationManager = Setup(new ServerConfiguration { UICulture = "es-ES" });
+            await localizationManager.LoadAll();
+            var options = new DoxflixOptions { EnableSubtitleLanguageFilter = true };
+
+            foreach (var culture in localizationManager.GetCultures().DistinctBy(c => c.DisplayName, StringComparer.OrdinalIgnoreCase))
+            {
+                var tag = culture.TwoLetterISOLanguageName switch
+                {
+                    "es" => "es-ES",
+                    "" => culture.ThreeLetterISOLanguageNames[0],
+                    _ => culture.TwoLetterISOLanguageName
+                };
+                options.SubtitleExtractionLanguages = [tag];
+                foreach (var code in culture.ThreeLetterISOLanguageNames.Append(tag))
+                {
+                    Assert.True(options.AllowsLanguage(code), $"Expected {tag} to match {code}.");
+                }
+            }
+        }
+
+        [Fact]
         public async Task GetCultures_All_Success()
         {
             var localizationManager = Setup(new ServerConfiguration

@@ -9,9 +9,10 @@ namespace MediaBrowser.MediaEncoding.Configuration
     {
         public IEnumerable<ConfigurationStore> GetConfigurations()
         {
-            return new[]
+            return new ConfigurationStore[]
             {
-                new EncodingConfigurationStore()
+                new EncodingConfigurationStore(),
+                new DoxflixConfigurationStore()
             };
         }
     }

@@ -22,6 +22,7 @@ using Jellyfin.Extensions.Json;
 using MediaBrowser.Common.Configuration;
 using MediaBrowser.Common.Extensions;
 using MediaBrowser.Controller;
+using MediaBrowser.Controller.Configuration;
 using MediaBrowser.Controller.Entities;
 using MediaBrowser.Controller.Entities.TV;
 using MediaBrowser.Controller.IO;
@@ -45,6 +46,7 @@ namespace Emby.Server.Implementations.Library
         // Do not use a pipe here because Roku http requests to the server will fail, without any explicit error message.
         private const char LiveStreamIdDelimiter = '_';
 
+        private readonly IServerConfigurationManager _configurationManager;
         private readonly IServerApplicationHost _appHost;
         private readonly IItemRepository _itemRepo;
         private readonly IUserManager _userManager;
@@ -77,8 +79,10 @@ namespace Emby.Server.Implementations.Library
             IMediaEncoder mediaEncoder,
             IDirectoryService directoryService,
             IMediaStreamRepository mediaStreamRepository,
-            IMediaAttachmentRepository mediaAttachmentRepository)
+            IMediaAttachmentRepository mediaAttachmentRepository,
+            IServerConfigurationManager configurationManager)
         {
+            _configurationManager = configurationManager;
             _appHost = appHost;
             _itemRepo = itemRepo;
             _userManager = userManager;
@@ -492,6 +496,7 @@ namespace Emby.Server.Implementations.Library
 
         private void SetDefaultSubtitleStreamIndex(MediaSourceInfo source, UserItemData userData, User user, bool allowRememberingSelection)
         {
+            var available = _configurationManager.GetDoxflix().VisibleStreams(source.MediaStreams);
             if (userData is not null
                 && userData.SubtitleStreamIndex.HasValue
                 && user.RememberSubtitleSelections
@@ -500,7 +505,7 @@ namespace Emby.Server.Implementations.Library
             {
                 var index = userData.SubtitleStreamIndex.Value;
                 // Make sure the saved index is still valid
-                var savedStream = source.MediaStreams.FirstOrDefault(i => i.Type == MediaStreamType.Subtitle && i.Index == index);
+                var savedStream = available.FirstOrDefault(i => i.Type == MediaStreamType.Subtitle && i.Index == index);
                 // "Only forced" rules out full tracks entirely, so a remembered one must not resurrect them.
                 // The client reports whatever is playing, so an index remembered under another mode sticks forever otherwise.
                 if (index == -1
@@ -520,12 +525,12 @@ namespace Emby.Server.Implementations.Library
                 : source.MediaStreams.Where(i => i.Type == MediaStreamType.Audio && i.Index == defaultAudioIndex).Select(i => i.Language).FirstOrDefault();
 
             source.DefaultSubtitleStreamIndex = MediaStreamSelector.GetDefaultSubtitleStreamIndex(
-                source.MediaStreams,
+                available,
                 preferredSubs,
                 user.SubtitleMode,
                 audioLanguage);
 
-            MediaStreamSelector.SetSubtitleStreamScores(source.MediaStreams, preferredSubs, user.SubtitleMode, audioLanguage);
+            MediaStreamSelector.SetSubtitleStreamScores(available, preferredSubs, user.SubtitleMode, audioLanguage);
         }
 
         private void SetDefaultAudioStreamIndex(MediaSourceInfo source, UserItemData userData, User user, bool allowRememberingSelection, string originalLanguage)

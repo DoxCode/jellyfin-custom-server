@@ -89,13 +89,15 @@ public class MediaInfoHelper
     /// <param name="request">The current <see cref="HttpRequest"/>.</param>
     /// <param name="mediaSourceId">Media source id.</param>
     /// <param name="liveStreamId">Live stream id.</param>
+    /// <param name="subtitleStreamIndex">Explicitly requested subtitle track.</param>
     /// <returns>A <see cref="Task"/> containing the <see cref="PlaybackInfoResponse"/>.</returns>
     public async Task<PlaybackInfoResponse> GetPlaybackInfo(
         BaseItem item,
         User? user,
         HttpRequest request,
         string? mediaSourceId = null,
-        string? liveStreamId = null)
+        string? liveStreamId = null,
+        int? subtitleStreamIndex = null)
     {
         var result = new PlaybackInfoResponse();
 
@@ -114,10 +116,17 @@ public class MediaInfoHelper
             var mediaSourcesClone = JsonSerializer.Deserialize<MediaSourceInfo[]>(JsonSerializer.SerializeToUtf8Bytes(mediaSources));
             if (mediaSourcesClone is not null)
             {
-                // Carry over the default audio index source.
-                // This field is not intended to be exposed to API clients, but it is used internally by the server
+                var doxflix = _serverConfigurationManager.GetDoxflix();
                 for (int i = 0; i < mediaSourcesClone.Length && i < mediaSources.Length; i++)
                 {
+                    if (subtitleStreamIndex is >= 0 && mediaSourcesClone.Length == 1
+                        && mediaSourcesClone[i].GetMediaStream(MediaStreamType.Subtitle, subtitleStreamIndex.Value) is { } requested)
+                    {
+                        doxflix.RequireSubtitle(requested);
+                    }
+
+                    mediaSourcesClone[i] = doxflix.ForPlayback(mediaSourcesClone[i]);
+                    // Restore the internal default audio index source omitted by JSON cloning.
                     mediaSourcesClone[i].DefaultAudioIndexSource = mediaSources[i].DefaultAudioIndexSource;
                 }
 
@@ -427,6 +436,14 @@ public class MediaInfoHelper
     {
         var result = await _mediaSourceManager.OpenLiveStream(request, CancellationToken.None).ConfigureAwait(false);
 
+        var doxflix = _serverConfigurationManager.GetDoxflix();
+        if (request.SubtitleStreamIndex is >= 0
+            && result.MediaSource.GetMediaStream(MediaStreamType.Subtitle, request.SubtitleStreamIndex.Value) is { } requested)
+        {
+            doxflix.RequireSubtitle(requested);
+        }
+
+        result = new LiveStreamResponse(doxflix.ForPlayback(result.MediaSource));
         RewritePublishedLiveStreamPath(result.MediaSource, httpContext.Request);
 
         var profile = request.DeviceProfile;

@@ -1,0 +1,488 @@
+# Jellyfin iso6392.txt with Spanish and native names from Intl.DisplayNames (CLDR).
+# Language tag | ISO 639 codes | names and aliases. Regional tags are matched separately.
+aa|aar|Afar
+ab|abk|Abkhazian|abkhaze|abjasio
+ace|Achinese|aceh|achenés
+ach|Acoli
+ada|Adangme
+ady|Adyghe|Adygei|adyghé|adigué
+afa|Afro-Asiatic languages|afro-asiatiques, langues
+afh|Afrihili
+af|afr|Afrikaans|afrikáans
+ain|Ainu|aïnou
+ak|aka|Akan
+akk|Akkadian|akkadien|acadio
+ale|Aleut|aléoute|aleutiano
+alg|Algonquian languages|algonquines, langues
+alt|Southern Altai|altai du Sud|altái meridional
+am|amh|Amharic|amharique|amárico|አማርኛ
+ang|English, Old (ca.450-1100)|anglo-saxon (ca.450-1100)|inglés antiguo
+anp|Angika
+apa|Apache languages|apaches, langues
+ar|ara|Arabic|arabe|árabe|العربية
+arc|Official Aramaic (700-300 BCE)|Imperial Aramaic (700-300 BCE)|araméen d'empire (700-300 BCE)|arameo
+an|arg|Aragonese|aragonais|aragonés
+arn|Mapudungun|Mapuche|mapuce
+arp|Arapaho
+art|Artificial languages|artificielles, langues
+arw|Arawak|arahuaco
+as|asm|Assamese|assamais|asamés|অসমীয়া
+ast|Asturian|Bable|Leonese|Asturleonese|asturien|léonais|asturoléonais|asturiano|asturianu
+ath|Athapascan languages|athapascanes, langues
+aus|Australian languages|australiennes, langues
+av|ava|Avaric|avar
+ae|ave|Avestan|avestique|avéstico
+awa|Awadhi|avadhi
+ay|aym|Aymara|aimara
+az|aze|Azerbaijani|azéri|azerbaiyano|azərbaycan
+bad|Banda languages|banda, langues
+bai|Bamileke languages|bamiléké, langues
+ba|bak|Bashkir|bachkir|baskir|башҡорт
+bal|Baluchi|baloutchi
+bm|bam|Bambara|bamanakan
+ban|Balinese|balinais|balinés
+bas|Basa|basaa|Ɓàsàa
+bat|Baltic languages|baltes, langues
+bej|Beja|Bedawiyet|bedja
+be|bel|Belarusian|biélorusse|bielorruso|беларуская
+bem|Bemba|Ichibemba
+bn|ben|Bengali|bengalí|বাংলা
+ber|Berber languages|berbères, langues
+bho|Bhojpuri|bhoyapurí|भोजपुरी
+bh|bih|Bihari languages|langues biharis|bhoyapurí
+bik|Bikol|bicol
+bin|Bini|Edo
+bi|bis|Bislama|bichlamar
+bla|Siksika|blackfoot
+bnt|Bantu (Other)|bantoues, autres langues
+bo|bod|tib|Tibetan|tibétain|tibetano|བོད་སྐད་
+bs|bos|Bosnian|bosniaque|bosnio|bosanski
+bra|Braj
+br|bre|Breton|bretón|brezhoneg
+btk|Batak languages|batak, langues
+bua|Buriat|bouriate|buriato|буряад
+bug|Buginese|bugi|buginés
+bg|bul|Bulgarian|bulgare|búlgaro|български
+byn|Blin|Bilin|bilen
+cad|Caddo
+cai|Central American Indian languages|amérindiennes de L'Amérique centrale, langues
+car|Galibi Carib|karib|galibi|carib|caribe
+ca|cat|Catalan|Valencian|valencien|catalán|català
+cau|Caucasian languages|caucasiennes, langues
+ceb|Cebuano
+cel|Celtic languages|celtiques, langues|celtes, langues
+cs|ces|cze|Czech|tchèque|checo|čeština
+ch|cha|Chamorro
+chb|Chibcha
+ce|che|Chechen|tchétchène|checheno|нохчийн
+chg|Chagatai|djaghataï|chagatái
+chk|Chuukese|chuuk|trukés
+chm|Mari|marí
+chn|Chinook jargon|chinook, jargon|jerga chinuk
+cho|Choctaw
+chp|Chipewyan|Dene Suline
+chr|Cherokee|cheroqui|ᏣᎳᎩ
+cu|chu|Church Slavic|Old Slavonic|Church Slavonic|Old Bulgarian|Old Church Slavonic|slavon d'église|vieux slave|slavon liturgique|vieux bulgare|eslavo eclesiástico
+cv|chv|Chuvash|tchouvache|chuvasio|чӑваш чӗлхи
+chy|Cheyenne|cheyene
+cmc|Chamic languages|chames, langues
+cop|Coptic|copte|copto
+kw|cor|Cornish|cornique|córnico|kernewek
+co|cos|Corsican|corse|corso
+cpe|Creoles and pidgins, English based|créoles et pidgins basés sur l'anglais
+cpf|Creoles and pidgins, French-based |créoles et pidgins basés sur le français
+cpp|Creoles and pidgins, Portuguese-based |créoles et pidgins basés sur le portugais
+cr|cre|Cree
+crh|Crimean Tatar|Crimean Turkish|tatar de Crimé|tártaro de Crimea
+crp|Creoles and pidgins |créoles et pidgins
+csb|Kashubian|kachoube|casubio
+cus|Cushitic languages|couchitiques, langues
+cy|cym|wel|Welsh|gallois|galés|Cymraeg
+dak|Dakota
+da|dan|Danish|danois|danés|dansk
+dar|Dargwa|dargva
+day|Land Dayak languages|dayak, langues
+del|Delaware
+den|Slave (Athapascan)|esclave (athapascan)|slave
+de|deu|ger|German|allemand|alemán|Deutsch
+dgr|Dogrib
+din|Dinka
+dv|div|Divehi|Dhivehi|Maldivian|maldivien
+doi|Dogri|डोगरी
+dra|Dravidian languages|dravidiennes, langues
+dsb|Lower Sorbian|bas-sorabe|bajo sorbio|dolnoserbšćina
+dua|Duala|douala|duálá
+dum|Dutch, Middle (ca.1050-1350)|néerlandais moyen (ca. 1050-1350)|neerlandés medio
+dyu|Dyula|dioula|diula
+dz|dzo|Dzongkha|རྫོང་ཁ
+efi|Efik
+egy|Egyptian (Ancient)|égyptien|egipcio antiguo
+eka|Ekajuk
+el|ell|gre|Greek, Modern (1453-)|grec moderne (après 1453)|griego|Ελληνικά
+elx|Elamite|élamite|elamita
+en|eng|English|anglais|inglés
+enm|English, Middle (1100-1500)|anglais moyen (1100-1500)|inglés medio
+eo|epo|Esperanto|espéranto
+et|est|Estonian|estonien|estonio|eesti
+eu|eus|baq|Basque|euskera|euskara
+ee|ewe|éwé|ewé|eʋegbe
+ewo|Ewondo|éwondo
+fan|Fang
+fo|fao|Faroese|féroïen|feroés|føroyskt
+fa|fas|per|Persian|persan|persa|فارسی
+fat|Fanti|akan
+fj|fij|Fijian|fidjien|fiyiano
+fil|Filipino|Pilipino
+fi|fin|Finnish|finnois|finés|suomi
+fiu|Finno-Ugrian languages|finno-ougriennes, langues
+fon
+fr|fra|fre|French|français|francés
+frm|French, Middle (ca.1400-1600)|français moyen (1400-1600)|francés medio
+fro|French, Old (842-ca.1400)|français ancien (842-ca.1400)|francés antiguo
+frr|Northern Frisian|frison septentrional|frisón septentrional
+frs|Eastern Frisian|frison oriental|frisón oriental
+fy|fry|Western Frisian|frison occidental|frisón occidental|Frysk
+ff|ful|Fulah|peul|fula|Pulaar
+fur|Friulian|frioulan|friulano|furlan
+gaa|Ga|Gã
+gay|Gayo
+gba|Gbaya
+gem|Germanic languages|germaniques, langues
+gez|Geez|guèze
+gil|Gilbertese|kiribati|gilbertés
+gd|gla|Gaelic|Scottish Gaelic|gaélique|gaélique écossais|gaélico escocés|Gàidhlig
+ga|gle|Irish|irlandais|irlandés|Gaeilge
+gl|glg|Galician|galicien|gallego|galego
+gv|glv|Manx|mannois|manés|Gaelg
+gmh|German, Middle High (ca.1050-1500)|allemand, moyen haut (ca. 1050-1500)|alto alemán medio
+goh|German, Old High (ca.750-1050)|allemand, vieux haut (ca. 750-1050)|alto alemán antiguo
+gon|Gondi|gond
+gor|Gorontalo
+got|Gothic|gothique|gótico
+grb|Grebo
+grc|Greek, Ancient (to 1453)|grec ancien (jusqu'à 1453)|griego antiguo
+gn|grn|Guarani|guaraní
+gsw|Swiss German|Alemannic|Alsatian|suisse alémanique|alémanique|alsacien|alemán suizo|Schwiizertüütsch
+gu|guj|Gujarati|goudjrati|guyaratí|ગુજરાતી
+gwi|Gwich'in|kutchin
+hai|Haida
+ht|hat|Haitian|Haitian Creole|haïtien|créole haïtien|criollo haitiano
+ha|hau|Hausa|haoussa
+haw|Hawaiian|hawaïen|hawaiano|ʻŌlelo Hawaiʻi
+he|heb|Hebrew|hébreu|hebreo|עברית
+hz|her|Herero
+hil|Hiligaynon
+him|Himachali languages|Western Pahari languages|langues himachalis|langues paharis occidentales
+hi|hin|Hindi|हिन्दी
+hit|Hittite|hitita
+hmn|Hmong|Mong
+ho|hmo|Hiri Motu
+hr|hrv|Croatian|croate|croata|hrvatski
+hsb|Upper Sorbian|haut-sorabe|alto sorbio|hornjoserbšćina
+hu|hun|Hungarian|hongrois|húngaro|magyar
+hup|Hupa
+hy|hye|arm|Armenian|arménien|armenio|հայերեն
+iba|Iban
+ig|ibo|Igbo
+is|isl|ice|Icelandic|islandais|islandés|íslenska
+io|ido
+ii|iii|Sichuan Yi|Nuosu|yi de Sichuan|yi de Sichuán|ꆈꌠꉙ
+ijo|Ijo languages|ijo, langues
+iu|iku|Inuktitut
+ie|ile|Interlingue|Occidental
+ilo|Iloko|ilocano
+ia|ina|Interlingua (International Auxiliary Language Association)|interlingua (langue auxiliaire internationale)|interlingua
+inc|Indic languages|indo-aryennes, langues
+id|ind|Indonesian|indonésien|indonesio|Indonesia
+ine|Indo-European languages|indo-européennes, langues
+inh|Ingush|ingouche
+ik|ipk|Inupiaq
+ira|Iranian languages|iraniennes, langues
+iro|Iroquoian languages|iroquoises, langues
+it|ita|Italian|italien|italiano
+jv|jav|Javanese|javanais|javanés|Jawa
+jbo|Lojban
+ja|jpn|Japanese|japonais|japonés|日本語
+jpr|Judeo-Persian|judéo-persan|judeo-persa
+jrb|Judeo-Arabic|judéo-arabe|judeo-árabe
+kaa|Kara-Kalpak|karakalpak|karakalpako
+kab|Kabyle|cabileño|Taqbaylit
+kac|Kachin|Jingpho
+kl|kal|Kalaallisut|Greenlandic|groenlandais|groenlandés
+kam|Kamba|Kikamba
+kn|kan|Kannada|canarés|ಕನ್ನಡ
+kar|Karen languages|karen, langues
+ks|kas|Kashmiri|cachemir|کٲشُر
+ka|kat|geo|Georgian|géorgien|georgiano|ქართული
+kr|kau|Kanuri|kanouri
+kaw|Kawi
+kk|kaz|Kazakh|kazajo|қазақ тілі
+kbd|Kabardian|kabardien|kabardiano
+kha|Khasi
+khi|Khoisan languages|khoïsan, langues
+km|khm|Central Khmer|khmer central|jemer|ខ្មែរ
+kho|Khotanese|Sakan|khotanais|kotanés
+ki|kik|Kikuyu|Gikuyu
+rw|kin|Kinyarwanda|rwanda|Ikinyarwanda
+ky|kir|Kirghiz|Kyrgyz|kirguís|кыргызча
+kmb|Kimbundu
+kok|Konkani|konkaní|कोंकणी
+kv|kom|Komi
+kg|kon|Kongo
+ko|kor|Korean|coréen|coreano|한국어
+kos|Kosraean|kosrae|kosraeano
+kpe|Kpelle|kpellé
+krc|Karachay-Balkar|karatchai balkar
+krl|Karelian|carélien|carelio
+kro|Kru languages|krou, langues
+kru|Kurukh
+kj|kua|Kuanyama|Kwanyama
+kum|Kumyk|koumyk
+ku|kur|Kurdish|kurde|kurdo|kurdî (kurmancî)
+kut|Kutenai
+lad|Ladino|judéo-espagnol
+lah|Lahnda
+lam|Lamba
+lo|lao|ລາວ
+la|lat|Latin|latín
+lv|lav|Latvian|letton|letón|latviešu
+lez|Lezghian|lezghien|lezgiano
+li|lim|Limburgan|Limburger|Limburgish|limbourgeois|limburgués
+ln|lin|Lingala|lingála
+lt|lit|Lithuanian|lituanien|lituano|lietuvių
+lol|Mongo
+loz|Lozi
+lb|ltz|Luxembourgish|Letzeburgesch|luxembourgeois|luxemburgués|Lëtzebuergesch
+lua|Luba-Lulua
+lu|lub|Luba-Katanga|Tshiluba
+lg|lug|Ganda|Luganda
+lui|Luiseno|luiseño
+lun|Lunda
+luo|Luo (Kenya and Tanzania)|luo (Kenya et Tanzanie)|Dholuo
+lus|Lushai|mizo
+mad|Madurese|madourais|madurés
+mag|Magahi
+mh|mah|Marshallese|marshall|marshalés
+mai|Maithili|मैथिली
+mak|Makasar|makassar|macasar
+ml|mal|Malayalam|malayálam|മലയാളം
+man|Mandingo|mandingue
+map|Austronesian languages|austronésiennes, langues
+mr|mar|Marathi|marathe|maratí|मराठी
+mas|Masai|massaï|masái|Maa
+mdf|Moksha|moksa
+mdr|Mandar
+men|Mende|mendé
+mga|Irish, Middle (900-1200)|irlandais moyen (900-1200)|irlandés medio
+mic|Mi'kmaq|Micmac
+min|Minangkabau
+mis|Uncoded languages|langues non codées
+mk|mkd|mac|Macedonian|macédonien|macedonio|македонски
+mkh|Mon-Khmer languages|môn-khmer, langues
+mg|mlg|Malagasy|malgache
+mt|mlt|Maltese|maltais|maltés|Malti
+mnc|Manchu|mandchou|manchú
+mni|Manipuri|manipurí|মৈতৈলোন্
+mno|Manobo languages|manobo, langues
+moh|Mohawk
+mn|mon|Mongolian|mongol|монгол
+mos|Mossi|moré
+mi|mri|mao|Maori|maorí|Māori
+ms|msa|may|Malay|malais|malayo|Melayu
+mul|Multiple languages|multilingue|varios idiomas
+mun|Munda languages|mounda, langues
+mus|Creek|muskogee
+mwl|Mirandese|mirandais|mirandés
+mwr|Marwari|marvari
+my|mya|bur|Burmese|birman|birmano|မြန်မာ
+myn|Mayan languages|maya, langues
+myv|Erzya|erza
+nah|Nahuatl languages|nahuatl, langues
+nai|North American Indian languages|nord-amérindiennes, langues
+nap|Neapolitan|napolitain|napolitano
+na|nau|Nauru|nauruan|nauruano
+nv|nav|Navajo|Navaho
+nr|nbl|Ndebele, South|South Ndebele|ndébélé du Sud|ndebele meridional
+nd|nde|Ndebele, North|North Ndebele|ndébélé du Nord|ndebele septentrional|isiNdebele
+ng|ndo|Ndonga
+nds|Low German|Low Saxon|German, Low|Saxon, Low|bas allemand|bas saxon|allemand, bas|saxon, bas|bajo alemán|Neddersass’sch
+ne|nep|Nepali|népalais|nepalí|नेपाली
+new|Nepal Bhasa|Newari|nevarí
+nia|Nias
+nic|Niger-Kordofanian languages|nigéro-kordofaniennes, langues
+niu|Niuean|niué|niueano
+nl|nld|dut|Dutch|Flemish|néerlandais|flamand|neerlandés|Nederlands
+nn|nno|Norwegian (Nynorsk)|norvégien (nynorsk)|noruego nynorsk|norsk nynorsk
+nb|nob|Norwegian (Bokmal)|norvégien (bokmål)|noruego bokmal|norsk bokmål
+nog|Nogai|nogaï|nogay
+non|Norse, Old|norrois, vieux|nórdico antiguo
+no|nor|Norwegian|norvégien|noruego|norsk
+nqo|N'Ko|n’ko|ߒߞߏ
+nso|Pedi|Sepedi|Northern Sotho|sotho du Nord|sotho septentrional|Sesotho sa Leboa
+nub|Nubian languages|nubiennes, langues
+nwc|Classical Newari|Old Newari|Classical Nepal Bhasa|newari classique|newari clásico
+ny|nya|Chichewa|Chewa|Nyanja
+nym|Nyamwezi
+nyn|Nyankole|nyankolé|Runyankore
+nyo|Nyoro
+nzi|Nzima|nzema
+oc|oci|Occitan (post 1500)|Provençal|occitan (après 1500)|occitano|occitan
+oj|oji|Ojibwa
+or|ori|Oriya|ଓଡ଼ିଆ
+om|orm|Oromo|galla|Oromoo
+osa|Osage
+os|oss|Ossetian|Ossetic|ossète|osético|ирон
+ota|Turkish, Ottoman (1500-1928)|turc ottoman (1500-1928)|turco otomano
+oto|Otomian languages|otomi, langues
+paa|Papuan languages|papoues, langues
+pag|Pangasinan|pangasinán
+pal|Pahlavi
+pam|Pampanga|Kapampangan|pampangan
+pa|pan|Panjabi|Punjabi|pendjabi|punyabí|ਪੰਜਾਬੀ
+pap|Papiamento
+pau|Palauan|palau|palauano
+peo|Persian, Old (ca.600-400 B.C.)|perse, vieux (ca. 600-400 av. J.-C.)|persa antiguo
+phi|Philippine languages|philippines, langues
+phn|Phoenician|phénicien|fenicio
+pi|pli|Pali
+pl|pol|Polish|polonais|polaco|polski
+pon|Pohnpeian|pohnpei|pohnpeiano
+pt|por|Portuguese|portugais|portugués|português
+pra|Prakrit languages|prâkrit, langues
+pro|Provençal, Old (to 1500)|provençal ancien (jusqu'à 1500)|provenzal antiguo
+ps|pus|Pushto|Pashto|pachto|pastún|پښتو
+qaa-qtz|Reserved for local use|réservée à l’usage local|Reservado para uso local
+qu|que|Quechua|Runasimi
+raj|Rajasthani|राजस्थानी
+rap|Rapanui
+rar|Rarotongan|Cook Islands Maori|rarotonga|maori des îles Cook|rarotongano
+roa|Romance languages|romanes, langues
+rm|roh|Romansh|romanche|rumantsch
+rom|Romany|tsigane|romaní
+ro|ron|rum|Romanian|Moldavian|Moldovan|roumain|moldave|rumano|română
+rn|run|Rundi|kirundi|Ikirundi
+rup|Aromanian|Arumanian|Macedo-Romanian|aroumain|macédo-roumain|arrumano
+ru|rus|Russian|russe|ruso|русский
+sad|Sandawe
+sg|sag|Sango|Sängö
+sah|Yakut|iakoute|sakha|саха тыла
+sai|South American Indian (Other)|indiennes d'Amérique du Sud, autres langues
+sal|Salishan languages|salishennes, langues
+sam|Samaritan Aramaic|samaritain|arameo samaritano
+sa|san|Sanskrit|sánscrito|संस्कृत भाषा
+sas|Sasak
+sat|Santali|santal|ᱥᱟᱱᱛᱟᱲᱤ
+sr|srp|Serbian|serbe|serbio|српски
+scn|Sicilian|sicilien|siciliano|sicilianu
+sco|Scots|écossais|escocés
+sel|Selkup|selkoupe
+sem|Semitic languages|sémitiques, langues
+sga|Irish, Old (to 900)|irlandais ancien (jusqu'à 900)|irlandés antiguo
+sgn|Sign Languages|langues des signes
+shn|Shan|chan|တႆး
+sid|Sidamo
+si|sin|Sinhala|Sinhalese|singhalais|cingalés|සිංහල
+sio|Siouan languages|sioux, langues
+sit|Sino-Tibetan languages|sino-tibétaines, langues
+sla|Slavic languages|slaves, langues
+sk|slk|slo|Slovak|slovaque|eslovaco|slovenčina
+sl|slv|Slovenian|slovène|esloveno|slovenščina
+sma|Southern Sami|sami du Sud|sami meridional
+se|sme|Northern Sami|sami du Nord|sami septentrional|davvisámegiella
+smi|Sami languages|sames, langues
+smj|Sami (Lule)|sami de Lule|sami lule
+smn|Sami (Inari)|sami d'Inari|sami inari|anarâškielâ
+sm|smo|Samoan|samoano
+sms|Sami (Skolt)|sami skolt
+sn|sna|Shona|chiShona
+sd|snd|Sindhi|sindi|سنڌي
+snk|Soninke|soninké
+sog|Sogdian|sogdien|sogdiano
+so|som|Somali|somalí|Soomaali
+son|Songhai languages|songhai, langues
+st|sot|Sotho, Southern|sotho du Sud|sotho meridional|Sesotho
+es|spa|Spanish|Castilian|espagnol|castillan|español
+sq|sqi|alb|Albanian|albanais|albanés|shqip
+sc|srd|Sardinian|sarde|sardo|sardu
+srn|Sranan Tongo
+srr|Serer|sérère
+ssa|Nilo-Saharan languages|nilo-sahariennes, langues
+ss|ssw|Swati|suazi
+suk|Sukuma
+su|sun|Sundanese|soundanais|sundanés|Basa Sunda
+sus|Susu|soussou
+sux|Sumerian|sumérien|sumerio
+sw|swa|Swahili|suajili|Kiswahili
+sv|swe|Swedish|suédois|sueco|svenska
+syc|Classical Syriac|syriaque classique|siríaco clásico
+syr|Syriac|syriaque|siriaco|ܣܘܪܝܝܐ
+ty|tah|Tahitian|tahitien|tahitiano
+tai|Tai languages|tai, langues
+ta|tam|Tamil|tamoul|தமிழ்
+tt|tat|Tatar|tártaro|татар
+te|tel|Telugu|télougou|తెలుగు
+tem|Timne|temne
+ter|Tereno
+tet|Tetum|tetún
+tg|tgk|Tajik|tadjik|tayiko|тоҷикӣ
+tl|tgl|Tagalog|filipino
+th|tha|Thai|thaï|tailandés|ไทย
+tig|Tigre|tigré
+ti|tir|Tigrinya|tigrigna|tigriña|ትግርኛ
+tiv
+tkl|Tokelau|tokelauano
+tlh|Klingon|tlhIngan-Hol
+tli|Tlingit
+tmh|Tamashek|tamacheq
+tog|Tonga (Nyasa)|tonga del Nyasa
+to|ton|Tonga (Tonga Islands)|tongan (Îles Tonga)|tongano|lea fakatonga
+tpi|Tok Pisin
+tsi|Tsimshian|tsimshiano
+tn|tsn|Tswana|setsuana|Setswana
+ts|tso|Tsonga
+tk|tuk|Turkmen|turkmène|turcomano|türkmen dili
+tum|Tumbuka
+tup|Tupi languages|tupi, langues
+tr|tur|Turkish|turc|turco|Türkçe
+tut|Altaic languages|altaïques, langues
+tvl|Tuvalu|tuvaluano
+tw|twi|akan
+tyv|Tuvinian|touva|tuviniano|Тыва
+udm|Udmurt|oudmourte
+uga|Ugaritic|ougaritique|ugarítico
+ug|uig|Uighur|Uyghur|ouïgour|uigur|ئۇيغۇرچە
+uk|ukr|Ukrainian|ukrainien|ucraniano|українська
+umb|Umbundu
+und|Undetermined|indéterminée
+ur|urd|Urdu|ourdou|اردو
+uz|uzb|Uzbek|ouszbek|uzbeko|o‘zbek
+vai|vaï|ꕙꔤ
+ve|ven|Venda
+vi|vie|Vietnamese|vietnamien|vietnamita|Tiếng Việt
+vo|vol|Volapük
+vot|Votic|vote|vótico
+wak|Wakashan languages|wakashanes, langues
+wal|Walamo|wolayta
+war|Waray
+was|Washo
+wen|Sorbian languages|sorabes, langues
+wa|wln|Walloon|wallon|valón
+wo|wol|Wolof|wólof
+xal|Kalmyk|Oirat|kalmouk|oïrat
+xh|xho|Xhosa|IsiXhosa
+yao
+yap|Yapese|yapois|yapés
+yi|yid|Yiddish|yidis|ייִדיש
+yo|yor|Yoruba|Èdè Yorùbá
+ypk|Yupik languages|yupik, langues
+zap|Zapotec|zapotèque|zapoteco
+zbl|Blissymbols|Blissymbolics|Bliss|symboles Bliss|símbolos Bliss
+zen|Zenaga
+zgh|Standard Moroccan Tamazight|amazighe standard marocain|tamazight estándar marroquí|ⵜⴰⵎⴰⵣⵉⵖⵜ
+za|zha|Zhuang|Chuang|Vahcuengh
+zh|zho|chi|Chinese|chinois|chino|中文
+znd|Zande languages|zandé, langues
+zu|zul|Zulu|zoulou|zulú|isiZulu
+zun|Zuni|zuñi
+zxx|No linguistic content|Not applicable|pas de contenu linguistique|non applicable|sin contenido lingüístico
+zza|Zaza|Dimili|Dimli|Kirdki|Kirmanjki|Zazaki

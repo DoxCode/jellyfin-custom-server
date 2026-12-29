@@ -7,11 +7,15 @@ using System.Threading;
 using System.Threading.Tasks;
 using AutoFixture;
 using AutoFixture.AutoMoq;
+using MediaBrowser.Common.Extensions;
+using MediaBrowser.Controller.Configuration;
+using MediaBrowser.Controller.IO;
 using MediaBrowser.MediaEncoding.Subtitles;
 using MediaBrowser.Model.Dto;
 using MediaBrowser.Model.Entities;
 using MediaBrowser.Model.MediaInfo;
 using Microsoft.Extensions.Logging.Abstractions;
+using Moq;
 using Xunit;
 
 namespace Jellyfin.MediaEncoding.Subtitles.Tests
@@ -129,11 +133,31 @@ namespace Jellyfin.MediaEncoding.Subtitles.Tests
             return data;
         }
 
+        [Fact]
+        public async Task BlockedSubtitle_NeverTouchesCacheOrStartsExtraction()
+        {
+            var fixture = new Fixture().Customize(new AutoMoqCustomization());
+            fixture.Freeze<Mock<IServerConfigurationManager>>().Setup(c => c.GetConfiguration(DoxflixOptions.Key))
+                .Returns(new DoxflixOptions { EnableSubtitleLanguageFilter = true, SubtitleExtractionLanguages = ["en"] });
+            var paths = fixture.Freeze<Mock<IPathManager>>();
+            using var encoder = fixture.Create<SubtitleEncoder>();
+            var french = new MediaStream { Type = MediaStreamType.Subtitle, Index = 1, Codec = "srt", Language = "fra", SupportsExternalStream = true };
+            var english = new MediaStream { Type = MediaStreamType.Subtitle, Index = 2, Codec = "srt", Language = "eng", SupportsExternalStream = true };
+            var source = new MediaSourceInfo { Id = "movie", MediaStreams = [french, english] };
+
+            await Assert.ThrowsAsync<ResourceNotFoundException>(() => encoder.GetReadableFile(source, french, TestContext.Current.CancellationToken));
+            await encoder.ExtractAllExtractableSubtitles(source, TestContext.Current.CancellationToken);
+            paths.Verify(p => p.GetSubtitlePath(source.Id, 1, It.IsAny<string>()), Times.Never);
+            paths.Verify(p => p.GetSubtitlePath(source.Id, 2, It.IsAny<string>()), Times.Once);
+        }
+
         [Theory]
         [MemberData(nameof(GetReadableFile_Valid_TestData))]
         public async Task GetReadableFile_Valid_Success(MediaSourceInfo mediaSource, MediaStream subtitleStream, SubtitleEncoder.SubtitleInfo subtitleInfo)
         {
             var fixture = new Fixture().Customize(new AutoMoqCustomization { ConfigureMembers = true });
+            fixture.Freeze<Mock<IServerConfigurationManager>>().Setup(c => c.GetConfiguration(DoxflixOptions.Key))
+                .Returns(new DoxflixOptions());
             var subtitleEncoder = fixture.Create<SubtitleEncoder>();
             var result = await subtitleEncoder.GetReadableFile(mediaSource, subtitleStream, CancellationToken.None);
             Assert.Equal(subtitleInfo.Path, result.Path);

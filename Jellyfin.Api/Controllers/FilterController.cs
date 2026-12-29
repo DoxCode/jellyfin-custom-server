@@ -4,6 +4,7 @@ using Jellyfin.Api.Helpers;
 using Jellyfin.Api.ModelBinders;
 using Jellyfin.Data.Enums;
 using Jellyfin.Extensions;
+using MediaBrowser.Controller.Configuration;
 using MediaBrowser.Controller.Dto;
 using MediaBrowser.Controller.Entities;
 using MediaBrowser.Controller.Library;
@@ -26,6 +27,7 @@ public class FilterController : BaseJellyfinApiController
 {
     private readonly ILibraryManager _libraryManager;
     private readonly IUserManager _userManager;
+    private readonly IServerConfigurationManager _configurationManager;
     private readonly ILocalizationManager _localization;
 
     /// <summary>
@@ -34,10 +36,16 @@ public class FilterController : BaseJellyfinApiController
     /// <param name="libraryManager">Instance of the <see cref="ILibraryManager"/> interface.</param>
     /// <param name="userManager">Instance of the <see cref="IUserManager"/> interface.</param>
     /// <param name="localization">Instance of the <see cref="ILocalizationManager"/> interface.</param>
-    public FilterController(ILibraryManager libraryManager, IUserManager userManager, ILocalizationManager localization)
+    /// <param name="configurationManager">Access to the subtitle language filter.</param>
+    public FilterController(
+        ILibraryManager libraryManager,
+        IUserManager userManager,
+        ILocalizationManager localization,
+        IServerConfigurationManager configurationManager)
     {
         _libraryManager = libraryManager;
         _userManager = userManager;
+        _configurationManager = configurationManager;
         _localization = localization;
     }
 
@@ -257,8 +265,11 @@ public class FilterController : BaseJellyfinApiController
                 })
                 .OrderBy(l => l.Name)
                 .ToArray();
+
+            var doxflix = _configurationManager.GetDoxflix();
             filters.SubtitleLanguages = _libraryManager
                 .GetMediaStreamLanguages(MediaStreamType.Subtitle, streamLanguageQuery)
+                .Where(doxflix.AllowsLanguage)
                 .Select(language =>
                 {
                     var culture = _localization.FindLanguageInfo(language);

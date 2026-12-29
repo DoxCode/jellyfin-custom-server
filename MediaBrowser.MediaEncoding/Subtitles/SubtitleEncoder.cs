@@ -213,6 +213,7 @@ namespace MediaBrowser.MediaEncoding.Subtitles
             MediaStream subtitleStream,
             CancellationToken cancellationToken)
         {
+            _serverConfigurationManager.GetDoxflix().RequireSubtitle(subtitleStream);
             if (!subtitleStream.IsExternal || subtitleStream.Path.EndsWith(".mks", StringComparison.OrdinalIgnoreCase))
             {
                 await ExtractAllExtractableSubtitles(mediaSource, cancellationToken).ConfigureAwait(false);
@@ -527,8 +528,10 @@ namespace MediaBrowser.MediaEncoding.Subtitles
 
             try
             {
+                var options = _serverConfigurationManager.GetDoxflix();
                 var subtitleStreams = mediaSource.MediaStreams
-                    .Where(stream => stream is { IsExtractableSubtitleStream: true, SupportsExternalStream: true });
+                    .Where(stream => stream is { IsExtractableSubtitleStream: true, SupportsExternalStream: true }
+                        && options.AllowsSubtitle(stream));
 
                 foreach (var subtitleStream in subtitleStreams)
                 {
@@ -981,6 +984,7 @@ namespace MediaBrowser.MediaEncoding.Subtitles
         /// <inheritdoc />
         public async Task<string> GetSubtitleFileCharacterSet(MediaStream subtitleStream, string language, MediaSourceInfo mediaSource, CancellationToken cancellationToken)
         {
+            _serverConfigurationManager.GetDoxflix().RequireSubtitle(subtitleStream);
             var subtitleCodec = subtitleStream.Codec;
             var path = subtitleStream.Path;
 
