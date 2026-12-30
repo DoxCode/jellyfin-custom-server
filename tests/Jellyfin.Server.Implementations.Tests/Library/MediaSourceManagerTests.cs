@@ -8,6 +8,7 @@ using Emby.Server.Implementations.IO;
 using Emby.Server.Implementations.Library;
 using Jellyfin.Database.Implementations.Entities;
 using Jellyfin.Database.Implementations.Enums;
+using MediaBrowser.Controller.Configuration;
 using MediaBrowser.Controller.Entities;
 using MediaBrowser.Controller.Entities.Audio;
 using MediaBrowser.Controller.Library;
@@ -35,6 +36,8 @@ namespace Jellyfin.Server.Implementations.Tests.Library
         {
             IFixture fixture = new Fixture().Customize(new AutoMoqCustomization { ConfigureMembers = true });
             fixture.Inject<IFileSystem>(fixture.Create<ManagedFileSystem>());
+            fixture.Freeze<Mock<IServerConfigurationManager>>().Setup(c => c.GetConfiguration(DoxflixOptions.Key))
+                .Returns(new DoxflixOptions());
 
             _mockUserDataManager = fixture.Freeze<Mock<IUserDataManager>>();
             _mockUserDataManager.Setup(m => m.GetUserData(It.IsAny<User>(), It.IsAny<BaseItem>())).Returns(new UserItemData() { Key = "key" });
