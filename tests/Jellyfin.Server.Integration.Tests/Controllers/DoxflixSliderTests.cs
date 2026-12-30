@@ -28,6 +28,9 @@ public sealed class DoxflixSliderTests(JellyfinApplicationFactory factory) : ICl
         Assert.False(initial.Enabled);
         Assert.Empty(initial.Entries);
         initial.Enabled = true;
+        initial.Style.Layout = "Cinematic";
+        initial.Style.ShowCarouselProgress = false;
+        initial.VideoLayout = "Full";
         using var published = await client.PutAsJsonAsync(Url, initial, json, token);
         Assert.Equal(HttpStatusCode.OK, published.StatusCode);
         using var stale = await client.PutAsJsonAsync(Url, initial, json, token);
@@ -36,6 +39,17 @@ public sealed class DoxflixSliderTests(JellyfinApplicationFactory factory) : ICl
         Assert.NotNull(actual);
         Assert.Equal(1, actual.Revision);
         Assert.True(actual.Enabled);
+        Assert.Equal("Cinematic", actual.Style.Layout);
+        Assert.False(actual.Style.ShowCarouselProgress);
+        Assert.Equal("Full", actual.VideoLayout);
+        actual.Style.Layout = "Unknown";
+        using var invalidLayout = await client.PutAsJsonAsync(Url, actual, json, token);
+        Assert.Equal(HttpStatusCode.BadRequest, invalidLayout.StatusCode);
+        actual.Style.Layout = "Panoramic";
+        actual.Entries = [new SliderEntry { ItemId = Guid.NewGuid(), StartSeconds = 15, EndSeconds = 15 }];
+        using var invalidClip = await client.PutAsJsonAsync(Url, actual, json, token);
+        Assert.Equal(HttpStatusCode.BadRequest, invalidClip.StatusCode);
+        Assert.Contains("EndSeconds", await invalidClip.Content.ReadAsStringAsync(token), StringComparison.Ordinal);
         actual.Entries = [new SliderEntry { ItemId = Guid.NewGuid(), Background = "../configuration.json" }];
         using var invalid = await client.PutAsJsonAsync(Url, actual, json, token);
         Assert.Equal(HttpStatusCode.BadRequest, invalid.StatusCode);

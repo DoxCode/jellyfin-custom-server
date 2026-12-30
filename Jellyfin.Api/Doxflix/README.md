@@ -15,4 +15,13 @@ La portada y el editor necesitan las versiones de Web y Server que incluyen la r
 
 Los ficheros residen bajo `DataPath/doxflix/slider`. Para respaldar o restaurar el slider hay que conservar juntos `configuration.json`, `images` y `videos`, además de los datos de biblioteca que identifican los títulos. El servidor elimina las subidas sin referencias al publicar. Desactivar conserva los archivos. `DELETE /Doxflix/Slider/Assets/{id}` descarta únicamente subidas temporales. La limpieza horaria retira las que superen 24 horas y reintenta los borrados pendientes. Los originales de las bibliotecas quedan fuera de esta limpieza.
 
-La reproducción de YouTube requiere acceso a Internet y permiso para incrustar el vídeo. El reproductor aparece junto al texto. El navegador puede impedir la reproducción automática.
+## Diseño y reproducción
+
+Actualiza Server y Web juntos para editar estos parámetros. Los archivos antiguos conservan el diseño panorámico y la presentación automática. Las alturas por dispositivo fijan el tamaño total, incluidas las miniaturas.
+
+- `Style.Layout` admite `Panoramic` y `Cinematic`. `Style.ShowThumbnails` controla las miniaturas del panorámico. `Style.ShowCarouselProgress` controla la línea inferior. Ambos están activados por defecto. `Controls`, `Progress` y `Times` corresponden al reproductor de vídeo.
+- `VideoLayout` admite `Auto` (YouTube en recuadro y vídeo nativo de fondo), `Inset` y `Full`. Cada entrada puede elegir `Inherit` (predeterminado), `Inset` o `Full`.
+- `VideoAutoplay` por entrada admite `Inherit`, `On` y `Off`. Al heredar se respeta el ajuste global y el avance manual impide el inicio automático. La opción explícita `On` permite iniciarlo en modo manual. El navegador y las preferencias de movimiento pueden impedirlo.
+- `StartSeconds` (por defecto 0) y `EndSeconds` (por defecto nulo, hasta el final) son segundos enteros desde el inicio del vídeo. El fin debe superar al inicio. `Seconds` sigue siendo el intervalo de avance independiente.
+
+YouTube necesita conexión y permiso de inserción. Su reproductor conserva sus controles y queda separado del texto. Si no cabe, se ocultan los detalles y las miniaturas durante la reproducción. Si sigue sin caber, el espectador puede abrirlo en un diálogo.

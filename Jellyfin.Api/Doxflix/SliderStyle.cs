@@ -5,6 +5,17 @@ namespace Jellyfin.Api.Doxflix;
 /// <summary>Presentation settings for the Doxflix slider.</summary>
 public sealed class SliderStyle
 {
+    /// <summary>Gets or sets the slider layout independently of the color profile.</summary>
+    [Required]
+    [RegularExpression("Panoramic|Cinematic")]
+    public string Layout { get; set; } = "Panoramic";
+
+    /// <summary>Gets or sets a value indicating whether to show panoramic thumbnails.</summary>
+    public bool ShowThumbnails { get; set; } = true;
+
+    /// <summary>Gets or sets a value indicating whether to show the carousel progress line.</summary>
+    public bool ShowCarouselProgress { get; set; } = true;
+
     /// <summary>Gets or sets profile.</summary>
     [Required]
     [RegularExpression("Doxflix|Theme|Custom")]

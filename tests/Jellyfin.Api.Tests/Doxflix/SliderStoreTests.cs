@@ -1,6 +1,8 @@
 using System;
 using System.IO;
+using System.Text.Json;
 using Jellyfin.Api.Doxflix;
+using Jellyfin.Extensions.Json;
 using MediaBrowser.Controller.Configuration;
 using MediaBrowser.Controller.Entities;
 using MediaBrowser.Controller.Entities.Movies;
@@ -13,6 +15,23 @@ namespace Jellyfin.Api.Tests.Doxflix;
 
 public sealed class SliderStoreTests
 {
+    [Fact]
+    public void Read_UsesCompatibleDefaultsForOldSettings()
+    {
+        const string Legacy = """{"Style":{"Profile":"Theme"},"Entries":[{"Media":"YouTube"}]}""";
+        var config = JsonSerializer.Deserialize<SliderConfiguration>(Legacy, JsonDefaults.Options);
+        Assert.NotNull(config);
+        Assert.Equal("Panoramic", config.Style.Layout);
+        Assert.True(config.Style.ShowThumbnails);
+        Assert.True(config.Style.ShowCarouselProgress);
+        Assert.Equal("Auto", config.VideoLayout);
+        var entry = Assert.Single(config.Entries);
+        Assert.Equal("Inherit", entry.VideoLayout);
+        Assert.Equal("Inherit", entry.VideoAutoplay);
+        Assert.Equal(0, entry.StartSeconds);
+        Assert.Null(entry.EndSeconds);
+    }
+
     [Fact]
     public void Publish_ProtectsSharedAssetsUntilLastReferenceAndSurvivesRestart()
     {
@@ -30,7 +49,14 @@ public sealed class SliderStoreTests
             Directory.CreateDirectory(Path.GetDirectoryName(staged)!);
             File.WriteAllText(staged, "test");
             var slide = new SliderEntry { ItemId = id, Media = "Upload", Trailer = asset, Badges = [new SliderBadge { Text = "4K" }] };
-            var config = new SliderConfiguration { Enabled = true, Entries = [slide, slide] };
+            slide.VideoLayout = "Full";
+            slide.VideoAutoplay = "On";
+            slide.StartSeconds = 15;
+            slide.EndSeconds = 45;
+            var config = new SliderConfiguration { Enabled = true, Entries = [slide, slide], VideoLayout = "Inset" };
+            config.Style.Layout = "Cinematic";
+            config.Style.ShowThumbnails = false;
+            config.Style.ShowCarouselProgress = false;
             Assert.True(store.Publish(config));
             Assert.False(File.Exists(staged));
             var path = store.Find(asset, null, true);
@@ -42,6 +68,14 @@ public sealed class SliderStoreTests
             using var restarted = new SliderStore(configuration.Object, library.Object, NullLogger<SliderStore>.Instance);
             var restored = restarted.Read();
             Assert.Equal(2, restored.Entries.Count);
+            Assert.Equal("Cinematic", restored.Style.Layout);
+            Assert.False(restored.Style.ShowThumbnails);
+            Assert.False(restored.Style.ShowCarouselProgress);
+            Assert.Equal("Inset", restored.VideoLayout);
+            Assert.Equal("Full", restored.Entries[0].VideoLayout);
+            Assert.Equal("On", restored.Entries[0].VideoAutoplay);
+            Assert.Equal(15, restored.Entries[0].StartSeconds);
+            Assert.Equal(45, restored.Entries[0].EndSeconds);
             Assert.Equal("4K", Assert.Single(restored.Entries[0].Badges).Text);
             restored.Enabled = false;
             restored.Entries = [slide];

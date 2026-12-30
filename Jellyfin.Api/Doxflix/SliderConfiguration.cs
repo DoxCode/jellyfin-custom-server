@@ -34,6 +34,11 @@ public sealed class SliderConfiguration
     [Range(1, 600)]
     public int Seconds { get; set; } = 8;
 
+    /// <summary>Gets or sets the default video placement. Auto embeds YouTube and fills the slider for native videos.</summary>
+    [Required]
+    [RegularExpression("Auto|Inset|Full")]
+    public string VideoLayout { get; set; } = "Auto";
+
     /// <summary>Gets or sets a value indicating whether autoplay is enabled.</summary>
     public bool Autoplay { get; set; } = true;
 

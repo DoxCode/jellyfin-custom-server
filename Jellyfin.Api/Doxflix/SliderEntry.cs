@@ -5,7 +5,7 @@ using System.ComponentModel.DataAnnotations;
 namespace Jellyfin.Api.Doxflix;
 
 /// <summary>Presentation settings for the Doxflix slider.</summary>
-public sealed class SliderEntry
+public sealed class SliderEntry : IValidatableObject
 {
     /// <summary>Gets or sets item id.</summary>
     [Required(AllowEmptyStrings = true)]
@@ -38,6 +38,24 @@ public sealed class SliderEntry
     [Required(AllowEmptyStrings = true)]
     [MaxLength(100)]
     public string Trailer { get; set; } = string.Empty;
+
+    /// <summary>Gets or sets the video placement override.</summary>
+    [Required]
+    [RegularExpression("Inherit|Inset|Full")]
+    public string VideoLayout { get; set; } = "Inherit";
+
+    /// <summary>Gets or sets the video autoplay override.</summary>
+    [Required]
+    [RegularExpression("Inherit|On|Off")]
+    public string VideoAutoplay { get; set; } = "Inherit";
+
+    /// <summary>Gets or sets the start position in seconds from the beginning of the trailer.</summary>
+    [Range(0, int.MaxValue)]
+    public int StartSeconds { get; set; }
+
+    /// <summary>Gets or sets the absolute end position in seconds, or null to play to the end.</summary>
+    [Range(1, int.MaxValue)]
+    public int? EndSeconds { get; set; }
 
     /// <summary>Gets or sets description mode.</summary>
     [Required]
@@ -81,4 +99,13 @@ public sealed class SliderEntry
     [Required]
     [MaxLength(2)]
     public IReadOnlyList<SliderBadge> Badges { get; set; } = [];
+
+    /// <inheritdoc />
+    public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
+    {
+        if (EndSeconds <= StartSeconds)
+        {
+            yield return new ValidationResult("The trailer end must be after its start.", [nameof(EndSeconds)]);
+        }
+    }
 }
