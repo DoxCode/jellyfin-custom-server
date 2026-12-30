@@ -29,16 +29,19 @@ public sealed class DoxflixConfigurationTests : IClassFixture<JellyfinApplicatio
         client.DefaultRequestHeaders.AddAuthHeader(await AuthHelper.CompleteStartupAsync(client));
         var initial = await client.GetFromJsonAsync<DoxflixOptions>(Url, JsonDefaults.Options, token);
         Assert.NotNull(initial);
+        Assert.False(initial.EnableSubtitleExtractionOnImport);
         Assert.False(initial.EnableSubtitleLanguageFilter);
 
         using var invalid = await client.PostAsJsonAsync(Url, options, JsonDefaults.Options, token);
         Assert.Equal(HttpStatusCode.BadRequest, invalid.StatusCode);
 
+        options.EnableSubtitleExtractionOnImport = true;
         options.SubtitleExtractionLanguages = ["es-ES", "es-419", "en"];
         using var saved = await client.PostAsJsonAsync(Url, options, JsonDefaults.Options, token);
         Assert.Equal(HttpStatusCode.NoContent, saved.StatusCode);
         var actual = await client.GetFromJsonAsync<DoxflixOptions>(Url, JsonDefaults.Options, token);
         Assert.NotNull(actual);
+        Assert.True(actual.EnableSubtitleExtractionOnImport);
         Assert.True(actual.EnableSubtitleLanguageFilter);
         Assert.Equal(options.SubtitleExtractionLanguages, actual.SubtitleExtractionLanguages);
     }

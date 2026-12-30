@@ -88,10 +88,13 @@ public class DoxflixOptionsTests
     {
         var serializer = new XmlSerializer(typeof(DoxflixOptions));
         using var buffer = new MemoryStream();
-        serializer.Serialize(buffer, Enabled("es-ES", "en"));
+        var options = Enabled("es-ES", "en");
+        options.EnableSubtitleExtractionOnImport = true;
+        serializer.Serialize(buffer, options);
         buffer.Position = 0;
         using var reader = XmlReader.Create(buffer, new XmlReaderSettings { DtdProcessing = DtdProcessing.Prohibit, XmlResolver = null });
         var restored = Assert.IsType<DoxflixOptions>(serializer.Deserialize(reader));
+        Assert.True(restored.EnableSubtitleExtractionOnImport);
         Assert.True(restored.EnableSubtitleLanguageFilter);
         Assert.Equal(new[] { "es-ES", "en" }, restored.SubtitleExtractionLanguages);
     }

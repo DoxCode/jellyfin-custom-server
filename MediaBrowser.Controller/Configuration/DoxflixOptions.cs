@@ -13,6 +13,9 @@ public sealed class DoxflixOptions
     /// <summary>The named configuration key.</summary>
     public const string Key = "doxflix";
 
+    /// <summary>Gets or sets a value indicating whether to extract subtitles when importing movies and episodes.</summary>
+    public bool EnableSubtitleExtractionOnImport { get; set; }
+
     /// <summary>Gets or sets a value indicating whether to restrict subtitle playback and extraction.</summary>
     public bool EnableSubtitleLanguageFilter { get; set; }
 

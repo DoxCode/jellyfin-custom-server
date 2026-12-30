@@ -43,6 +43,7 @@ namespace MediaBrowser.Providers.MediaInfo
         private readonly SubtitleResolver _subtitleResolver;
         private readonly IMediaAttachmentRepository _mediaAttachmentRepository;
         private readonly IMediaStreamRepository _mediaStreamRepository;
+        private readonly ISubtitleExtractionScheduler _subtitleExtractionScheduler;
 
         public FFProbeVideoInfo(
             ILogger<FFProbeVideoInfo> logger,
@@ -57,7 +58,8 @@ namespace MediaBrowser.Providers.MediaInfo
             AudioResolver audioResolver,
             SubtitleResolver subtitleResolver,
             IMediaAttachmentRepository mediaAttachmentRepository,
-            IMediaStreamRepository mediaStreamRepository)
+            IMediaStreamRepository mediaStreamRepository,
+            ISubtitleExtractionScheduler subtitleExtractionScheduler)
         {
             _logger = logger;
             _mediaSourceManager = mediaSourceManager;
@@ -72,6 +74,7 @@ namespace MediaBrowser.Providers.MediaInfo
             _subtitleResolver = subtitleResolver;
             _mediaAttachmentRepository = mediaAttachmentRepository;
             _mediaStreamRepository = mediaStreamRepository;
+            _subtitleExtractionScheduler = subtitleExtractionScheduler;
         }
 
         public async Task<ItemUpdateType> ProbeVideo<T>(
@@ -269,7 +272,7 @@ namespace MediaBrowser.Providers.MediaInfo
 
             video.HasSubtitles = mediaStreams.Any(i => i.Type == MediaStreamType.Subtitle);
 
-            _mediaStreamRepository.SaveMediaStreams(video.Id, mediaStreams, cancellationToken);
+            SaveMediaStreams(video, mediaStreams, cancellationToken);
 
             _mediaAttachmentRepository.SaveMediaAttachments(video.Id, mediaAttachments, cancellationToken);
 
@@ -292,6 +295,25 @@ namespace MediaBrowser.Providers.MediaInfo
                 await _chapterManager.RefreshChapterImages(video, options.DirectoryService, chapters, extractDuringScan, false, cancellationToken).ConfigureAwait(false);
 
                 _chapterManager.SaveChapters(video, chapters);
+            }
+        }
+
+        internal void SaveMediaStreams(Video video, IReadOnlyList<MediaStream> streams, CancellationToken cancellationToken)
+        {
+            // ItemAdded can precede probing. Check the previous streams before replacing them,
+            // then let the worker read the committed streams with their final indices.
+            var extract = video is Movie or Episode
+                && video.SourceType == SourceType.Library
+                && !video.IsVirtualItem && !video.IsPlaceHolder && !video.IsShortcut && video.ExtraType is null
+                && video.HasSubtitles && video.DefaultVideoStreamIndex.HasValue
+                && _config.GetDoxflix().EnableSubtitleExtractionOnImport
+                && _mediaSourceManager.GetPathProtocol(video.Path) == MediaProtocol.File
+                && _mediaStreamRepository.GetMediaStreams(new MediaStreamQuery { ItemId = video.Id, Type = MediaStreamType.Video }).Count == 0;
+
+            _mediaStreamRepository.SaveMediaStreams(video.Id, streams, cancellationToken);
+            if (extract)
+            {
+                _subtitleExtractionScheduler.Enqueue(video.Id);
             }
         }
 

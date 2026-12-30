@@ -1,11 +1,19 @@
 using System;
+using System.Collections.Generic;
+using System.Threading;
 using AutoFixture;
 using AutoFixture.AutoMoq;
 using MediaBrowser.Controller.Configuration;
 using MediaBrowser.Controller.Entities;
+using MediaBrowser.Controller.Entities.Movies;
+using MediaBrowser.Controller.Entities.TV;
+using MediaBrowser.Controller.Library;
+using MediaBrowser.Controller.Persistence;
 using MediaBrowser.Controller.Providers;
+using MediaBrowser.Controller.Subtitles;
 using MediaBrowser.Model.Configuration;
 using MediaBrowser.Model.Entities;
+using MediaBrowser.Model.MediaInfo;
 using MediaBrowser.Providers.MediaInfo;
 using Moq;
 using Xunit;
@@ -15,6 +23,10 @@ namespace Jellyfin.Providers.Tests.MediaInfo;
 public class FFProbeVideoInfoTests
 {
     private readonly FFProbeVideoInfo _fFProbeVideoInfo;
+    private readonly DoxflixOptions _options = new();
+    private readonly Mock<IMediaStreamRepository> _streams = new();
+    private readonly Mock<ISubtitleExtractionScheduler> _scheduler = new();
+    private readonly Mock<IMediaSourceManager> _sources = new();
 
     public FFProbeVideoInfoTests()
     {
@@ -25,10 +37,57 @@ public class FFProbeVideoInfoTests
         var serverConfig = new Mock<IServerConfigurationManager>();
         serverConfig.Setup(c => c.Configuration)
             .Returns(serverConfiguration);
+        serverConfig.Setup(c => c.GetConfiguration(DoxflixOptions.Key)).Returns(_options);
 
         IFixture fixture = new Fixture().Customize(new AutoMoqCustomization { ConfigureMembers = true });
         fixture.Inject(serverConfig);
+        fixture.Inject(_streams.Object);
+        fixture.Inject(_scheduler.Object);
+        fixture.Inject(_sources.Object);
         _fFProbeVideoInfo = fixture.Create<FFProbeVideoInfo>();
+    }
+
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void SaveMediaStreams_QueuesOnlyAfterFirstVideoIsSaved(bool movie)
+    {
+        _options.EnableSubtitleExtractionOnImport = true;
+        Video video = movie ? new Movie() : new Episode();
+        video.Id = Guid.NewGuid();
+        video.Path = "/library/video.mkv";
+        video.HasSubtitles = true;
+        video.DefaultVideoStreamIndex = 0;
+        _sources.Setup(s => s.GetPathProtocol(video.Path)).Returns(MediaProtocol.File);
+        var track = new MediaStream { Type = MediaStreamType.Video };
+        MediaStream[] streams = [track, new MediaStream { Type = MediaStreamType.Subtitle, Index = 1 }];
+        var saved = false;
+        _streams.Setup(r => r.GetMediaStreams(It.Is<MediaStreamQuery>(q => q.ItemId.Equals(video.Id) && q.Type == MediaStreamType.Video)))
+            .Returns(() => saved ? [track] : Array.Empty<MediaStream>());
+        _streams.Setup(r => r.SaveMediaStreams(video.Id, streams, It.IsAny<CancellationToken>())).Callback(() => saved = true);
+        _scheduler.Setup(s => s.Enqueue(video.Id)).Callback(() => Assert.True(saved));
+
+        _fFProbeVideoInfo.SaveMediaStreams(video, streams, TestContext.Current.CancellationToken);
+        _fFProbeVideoInfo.SaveMediaStreams(video, streams, TestContext.Current.CancellationToken);
+
+        _scheduler.Verify(s => s.Enqueue(video.Id), Times.Once);
+        _streams.Verify(r => r.SaveMediaStreams(video.Id, streams, It.IsAny<CancellationToken>()), Times.Exactly(2));
+    }
+
+    [Theory]
+    [InlineData(false, true, MediaProtocol.File)]
+    [InlineData(true, false, MediaProtocol.File)]
+    [InlineData(true, true, MediaProtocol.Http)]
+    public void SaveMediaStreams_SkipsIneligibleImports(bool enabled, bool subtitles, MediaProtocol protocol)
+    {
+        _options.EnableSubtitleExtractionOnImport = enabled;
+        var movie = new Movie { Id = Guid.NewGuid(), Path = "/movie.mkv", HasSubtitles = subtitles, DefaultVideoStreamIndex = 0 };
+        _sources.Setup(s => s.GetPathProtocol(movie.Path)).Returns(protocol);
+        _fFProbeVideoInfo.SaveMediaStreams(movie, [], TestContext.Current.CancellationToken);
+
+        _scheduler.Verify(s => s.Enqueue(It.IsAny<Guid>()), Times.Never);
+        _streams.Verify(r => r.GetMediaStreams(It.IsAny<MediaStreamQuery>()), Times.Never);
+        _streams.Verify(r => r.SaveMediaStreams(movie.Id, It.IsAny<IReadOnlyList<MediaStream>>(), It.IsAny<CancellationToken>()), Times.Once);
     }
 
     [Theory]
