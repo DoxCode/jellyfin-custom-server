@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 
 namespace Jellyfin.Api.Doxflix;
@@ -55,5 +56,5 @@ public sealed class SliderConfiguration
     /// <summary>Gets or sets entries.</summary>
     [Required]
     [MaxLength(100)]
-    public SliderEntry[] Entries { get; set; } = [];
+    public IReadOnlyList<SliderEntry> Entries { get; set; } = [];
 }

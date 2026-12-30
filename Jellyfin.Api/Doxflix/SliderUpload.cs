@@ -24,7 +24,8 @@ public sealed class SliderUpload(SliderStore store, IMediaEncoder encoder)
         Directory.CreateDirectory(Path.GetDirectoryName(part)!);
         try
         {
-            await using (var output = new FileStream(part, FileMode.CreateNew, FileAccess.Write, FileShare.None, 81920, true))
+            var output = new FileStream(part, FileMode.CreateNew, FileAccess.Write, FileShare.None, 81920, true);
+            await using (output.ConfigureAwait(false))
             {
                 var limit = extension == "mp4" ? VideoLimit : ImageLimit;
                 var buffer = new byte[81920];
@@ -65,7 +66,8 @@ public sealed class SliderUpload(SliderStore store, IMediaEncoder encoder)
     private async Task<bool> CheckAsync(string path, string extension, CancellationToken token)
     {
         var header = new byte[12];
-        await using (var input = File.OpenRead(path))
+        var input = File.OpenRead(path);
+        await using (input.ConfigureAwait(false))
         {
             if (await input.ReadAtLeastAsync(header, header.Length, false, token).ConfigureAwait(false) < header.Length)
             {

@@ -29,7 +29,7 @@ public sealed class SliderStoreTests
             var staged = store.Temporary(asset);
             Directory.CreateDirectory(Path.GetDirectoryName(staged)!);
             File.WriteAllText(staged, "test");
-            var slide = new SliderEntry { ItemId = id, Media = "Upload", Trailer = asset };
+            var slide = new SliderEntry { ItemId = id, Media = "Upload", Trailer = asset, Badges = [new SliderBadge { Text = "4K" }] };
             var config = new SliderConfiguration { Enabled = true, Entries = [slide, slide] };
             Assert.True(store.Publish(config));
             Assert.False(File.Exists(staged));
@@ -41,7 +41,8 @@ public sealed class SliderStoreTests
 
             using var restarted = new SliderStore(configuration.Object, library.Object, NullLogger<SliderStore>.Instance);
             var restored = restarted.Read();
-            Assert.Equal(2, restored.Entries.Length);
+            Assert.Equal(2, restored.Entries.Count);
+            Assert.Equal("4K", Assert.Single(restored.Entries[0].Badges).Text);
             restored.Enabled = false;
             restored.Entries = [slide];
             Assert.True(restarted.Publish(restored));

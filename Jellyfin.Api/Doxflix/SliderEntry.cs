@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 
 namespace Jellyfin.Api.Doxflix;
@@ -79,5 +80,5 @@ public sealed class SliderEntry
     /// <summary>Gets or sets badges.</summary>
     [Required]
     [MaxLength(2)]
-    public SliderBadge[] Badges { get; set; } = [];
+    public IReadOnlyList<SliderBadge> Badges { get; set; } = [];
 }
