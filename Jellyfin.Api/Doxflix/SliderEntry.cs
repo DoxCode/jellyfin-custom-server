@@ -44,6 +44,15 @@ public sealed class SliderEntry : IValidatableObject
     [RegularExpression("Inherit|Inset|Full")]
     public string VideoLayout { get; set; } = "Inherit";
 
+    /// <summary>Gets or sets the optional video framing override.</summary>
+    public SliderVideoFrame? VideoFrame { get; set; }
+
+    /// <summary>Gets or sets optional mobile video framing.</summary>
+    public SliderVideoFrame? MobileVideoFrame { get; set; }
+
+    /// <summary>Gets or sets optional shading for this slide.</summary>
+    public SliderShading? Shading { get; set; }
+
     /// <summary>Gets or sets the video autoplay override.</summary>
     [Required]
     [RegularExpression("Inherit|On|Off")]

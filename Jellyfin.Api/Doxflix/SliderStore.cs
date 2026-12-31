@@ -39,7 +39,7 @@ public sealed partial class SliderStore(
         {
             return File.Exists(Manifest)
                 ? JsonSerializer.Deserialize<SliderConfiguration>(File.ReadAllBytes(Manifest), JsonDefaults.Options) ?? throw new InvalidDataException()
-                : new SliderConfiguration();
+                : new SliderConfiguration { Style = { Solid = 20, BottomDarkness = 76 } };
         }
     }
 

@@ -3,7 +3,7 @@ using System.ComponentModel.DataAnnotations;
 namespace Jellyfin.Api.Doxflix;
 
 /// <summary>Presentation settings for the Doxflix slider.</summary>
-public sealed class SliderStyle
+public sealed class SliderStyle : SliderShading
 {
     /// <summary>Gets or sets the slider layout independently of the color profile.</summary>
     [Required]
@@ -31,18 +31,12 @@ public sealed class SliderStyle
     [RegularExpression("#[a-fA-F0-9]{6}")]
     public string TextColor { get; set; } = "#FFFFFF";
 
-    /// <summary>Gets or sets shade.</summary>
+    /// <summary>Gets or sets the default framing for native background videos.</summary>
     [Required]
-    [RegularExpression("#[a-fA-F0-9]{6}")]
-    public string Shade { get; set; } = "#000000";
+    public SliderVideoFrame VideoFrame { get; set; } = new();
 
-    /// <summary>Gets or sets darkness.</summary>
-    [Range(0, 100)]
-    public int Darkness { get; set; } = 95;
-
-    /// <summary>Gets or sets gradient.</summary>
-    [Range(20, 100)]
-    public int Gradient { get; set; } = 62;
+    /// <summary>Gets or sets optional mobile video framing.</summary>
+    public SliderVideoFrame? MobileVideoFrame { get; set; }
 
     /// <summary>Gets or sets desktop height.</summary>
     [Range(25, 85)]

@@ -30,6 +30,12 @@ public sealed class SliderStoreTests
         Assert.Equal("Inherit", entry.VideoAutoplay);
         Assert.Equal(0, entry.StartSeconds);
         Assert.Null(entry.EndSeconds);
+        Assert.Equal(0, config.Style.Solid);
+        Assert.Null(config.Style.BottomDarkness);
+        Assert.Equal("Cover", config.Style.VideoFrame.Fit);
+        Assert.Null(config.Style.VideoFrame.X);
+        Assert.Null(entry.VideoFrame);
+        Assert.Null(entry.Shading);
     }
 
     [Fact]
@@ -51,6 +57,9 @@ public sealed class SliderStoreTests
             var slide = new SliderEntry { ItemId = id, Media = "Upload", Trailer = asset, Badges = [new SliderBadge { Text = "4K" }] };
             slide.VideoLayout = "Full";
             slide.VideoAutoplay = "On";
+            slide.VideoFrame = new SliderVideoFrame { Zoom = 165, X = 18, Y = 77 };
+            slide.MobileVideoFrame = new SliderVideoFrame { Fit = "Contain" };
+            slide.Shading = new SliderShading { GradientSide = "Right", Solid = 48, BottomShadow = false };
             slide.StartSeconds = 15;
             slide.EndSeconds = 45;
             var config = new SliderConfiguration { Enabled = true, Entries = [slide, slide], VideoLayout = "Inset" };
@@ -74,6 +83,13 @@ public sealed class SliderStoreTests
             Assert.Equal("Inset", restored.VideoLayout);
             Assert.Equal("Full", restored.Entries[0].VideoLayout);
             Assert.Equal("On", restored.Entries[0].VideoAutoplay);
+            Assert.Equal(165, restored.Entries[0].VideoFrame?.Zoom);
+            Assert.Equal(18, restored.Entries[0].VideoFrame?.X);
+            Assert.Equal(77, restored.Entries[0].VideoFrame?.Y);
+            Assert.Equal("Contain", restored.Entries[0].MobileVideoFrame?.Fit);
+            Assert.Equal("Right", restored.Entries[0].Shading?.GradientSide);
+            Assert.Equal(48, restored.Entries[0].Shading?.Solid);
+            Assert.False(restored.Entries[0].Shading?.BottomShadow);
             Assert.Equal(15, restored.Entries[0].StartSeconds);
             Assert.Equal(45, restored.Entries[0].EndSeconds);
             Assert.Equal("4K", Assert.Single(restored.Entries[0].Badges).Text);
